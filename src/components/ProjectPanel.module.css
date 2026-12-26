@@ -1,0 +1,76 @@
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(580px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  background: var(--bg-2);
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: -40px 0 80px -30px rgba(0, 0, 0, 0.8);
+}
+.panel[open] { animation: panelIn 420ms var(--ease-out) both; }
+.panel[data-closing] { animation: panelOut 220ms ease-in both; }
+.panel::backdrop {
+  background: rgba(4, 7, 6, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.panel[open]::backdrop { animation: fade 300ms linear both; }
+.panel[data-closing]::backdrop { animation: fade 220ms linear reverse both; }
+@keyframes panelIn { from { transform: translateX(40px); opacity: 0; } }
+@keyframes panelOut { to { transform: translateX(40px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+
+.inner { padding: 1.2rem clamp(1.2rem, 4vw, 2.2rem) 2.6rem; }
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: calc(clamp(1.2rem, 4vw, 2.2rem) * -1);
+  padding: 0.6rem clamp(1.2rem, 4vw, 2.2rem);
+  background: linear-gradient(var(--bg-2) 70%, transparent);
+}
+.title { margin-top: 0.6rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem); font-weight: 700; line-height: 1.12; }
+.tagline { margin-top: 0.4rem; color: var(--muted); }
+.media {
+  margin-block: 1.6rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+.media img, .media svg, .media > div { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.media > div svg { width: 100%; height: 100%; }
+.intro { font-size: 1.05rem; line-height: 1.65; }
+.points { display: grid; gap: 0.6rem; margin-top: 1.2rem; }
+.points li {
+  position: relative;
+  padding-left: 1.3rem;
+  color: #c8d2cd;
+  line-height: 1.6;
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.block { margin-top: 1.6rem; }
+.label { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.55rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.inner > :global(.btn) { margin-top: 2rem; }

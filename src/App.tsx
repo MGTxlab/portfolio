@@ -7,6 +7,7 @@ import { Hero } from './components/Hero'
 import { About } from './components/About'
 import { Journey } from './components/Journey'
 import { Stats } from './components/Stats'
+import { Projects } from './components/Projects'
 import { Footer } from './components/Footer'
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
         <About />
         <Journey />
         <Stats />
+        <Projects />
       </main>
       <Footer />
     </>
