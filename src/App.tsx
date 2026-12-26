@@ -4,6 +4,8 @@ import { initReveals, startSmoothScroll } from './lib/motion'
 import { Loader, shouldShowLoader } from './components/Loader'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
+import { About } from './components/About'
+import { Journey } from './components/Journey'
 import { Footer } from './components/Footer'
 
 export default function App() {
@@ -30,6 +32,8 @@ export default function App() {
       <Nav />
       <main id="main" data-ready={ready || undefined}>
         <Hero ready={ready} />
+        <About />
+        <Journey />
       </main>
       <Footer />
     </>
