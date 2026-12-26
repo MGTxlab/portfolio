@@ -1,6 +1,5 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { imagetools } from 'vite-imagetools'
 import { existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -27,7 +26,7 @@ function inlineCssAndPreloadFont(): Plugin {
           }
         }
       }
-      const font = Object.keys(bundle).find((n) => /schibsted-grotesk-latin-wght-normal.*\.woff2$/.test(n))
+      const font = Object.keys(bundle).find((n) => /sora-latin-wght-normal.*\.woff2$/.test(n))
       if (font) {
         src = src.replace('</title>', `</title>\n    <link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin />`)
       }
@@ -62,5 +61,5 @@ export default defineConfig({
     outDir: OUT_DIR,
     emptyOutDir: true,
   },
-  plugins: [react(), imagetools(), inlineCssAndPreloadFont(), logOutDir()],
+  plugins: [react(), inlineCssAndPreloadFont(), logOutDir()],
 })

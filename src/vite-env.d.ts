@@ -1,9 +1,10 @@
 /// <reference types="vite/client" />
 
-declare module '*&as=picture' {
-  const picture: {
-    sources: Record<string, string>
-    img: { src: string; w: number; h: number }
-  }
-  export default picture
+interface ImportMetaEnv {
+  /** URL du service de formulaire (Formspree : https://formspree.io/f/xxxx). Voir README. */
+  readonly VITE_FORM_ENDPOINT?: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
 }

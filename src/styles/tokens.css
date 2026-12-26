@@ -1,33 +1,43 @@
-/* Tokens de design — source unique pour couleurs, typo, espacements, mouvement. */
+/* Tokens de design : source unique pour couleurs, typo, espacements, mouvement.
+   Or, vert, rouge : un clin d'œil discret au drapeau du Mali, jamais affiché en grand. */
 :root {
-  /* Palette « indigo & ocre » */
-  --c-ink: #0e1526;        /* fond, encre indigo */
-  --c-surface: #18223a;    /* surfaces : étude de cas, survols */
-  --c-kaolin: #ece8de;     /* texte principal */
-  --c-mist: #9ba5b8;       /* texte secondaire */
-  --c-ochre: #e9a23b;      /* signal, focus, état actif */
-  --c-rule: #2b3653;       /* filets, axes */
+  /* Palette */
+  --bg: #070b0a;          /* nuit */
+  --bg-2: #0d1412;
+  --surface: #111a17;
+  --surface-2: #16211d;
+  --gold: #e8b33d;        /* accent principal */
+  --gold-soft: #f3ce73;
+  --green: #1fa36b;       /* accent secondaire, statut « en ligne » */
+  --red: #d64545;         /* détail rare (point « live ») */
+  --text: #eef2ef;
+  --muted: #93a39b;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
 
   /* Typo */
-  --f-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'Martian Mono Variable', 'Martian Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --f-display: 'Sora Variable', 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  --t-display: clamp(3rem, 1.2rem + 7.6vw, 9.25rem);
-  --t-h2: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
-  --t-h3: clamp(1.3rem, 1.1rem + 0.7vw, 1.7rem);
-  --t-lead: clamp(1.15rem, 1rem + 0.55vw, 1.5rem);
-  --t-body: 1.0625rem;
-  --t-small: 0.9375rem;
-  --t-mono: 0.75rem;
+  --t-hero: clamp(2.1rem, 1.2rem + 3.6vw, 4.1rem);
+  --t-h2: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+  --t-h3: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  --t-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --t-body: 1rem;
+  --t-small: 0.9rem;
+  --t-mono: 0.78rem;
 
-  /* Espacement & mise en page */
-  --rail: clamp(36px, 3vw + 24px, 128px); /* colonne du signal */
-  --gutter: clamp(16px, 4vw, 56px);
-  --maxw: 1240px;
-  --section: clamp(5rem, 4rem + 6vw, 10rem);
+  /* Mise en page */
+  --maxw: 1200px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section: clamp(5rem, 3.5rem + 7vw, 9rem);
+  --radius: 18px;
+  --radius-lg: 26px;
 
   /* Mouvement */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 160ms;
   --dur: 320ms;
 }
