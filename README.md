@@ -1,8 +1,8 @@
-# Portfolio — Mamadou dit Gaston Traoré
+# Portfolio · Mamadou dit Gaston TRAORÉ
 
-Site personnel « du signal à la décision » : un seul tracé de signal part du hero et descend le long de la page en changeant d'état (brut → filtré → quantifié → point de décision).
+Site personnel servi sur **https://gastontraore.dev** : Data Science, IoT, full-stack.
 
-Vite + React + TypeScript · CSS Modules · GSAP + ScrollTrigger · Lenis · bilingue FR/EN.
+Vite + React + TypeScript (servi par Preact en production) · CSS Modules · GSAP + ScrollTrigger · Lenis · Three.js · canvas-confetti · bilingue FR/EN · 100 % statique.
 
 ## Commandes
 
@@ -16,8 +16,9 @@ npm run preview    # tester le build → http://localhost:4173
 Outils facultatifs :
 
 ```bash
-npm run shots                  # captures desktop 1440 px et mobile 390 px dans shots/ (le serveur dev doit tourner)
-node scripts/og.mjs            # régénère public/og.png (aperçu LinkedIn) et l'icône Apple
+npm run images     # reconvertit assets/ (captures, photo) en WebP dans src/assets/img/
+npm run og         # régénère public/og.png (1200×630) depuis le hero + l'icône Apple (preview lancé)
+npm run shots      # captures desktop et mobile dans shots/ (serveur dev lancé)
 ```
 
 Si Playwright réclame un navigateur : `npx playwright install chromium`.
@@ -28,32 +29,52 @@ Si Playwright réclame un navigateur : `npx playwright install chromium`.
 
 | Je veux changer… | Où |
 |---|---|
-| Email, GitHub, LinkedIn, URL du site | `site` en haut de `content.ts` |
-| Le hero, la présentation | `hero`, `about` |
-| L'étude de cas SmartFields | `caseStudy` (`pipeline` = le schéma, `sections` = le texte détaillé) |
-| Le parcours | `timeline.items` — `period: ''` masque la date |
-| Les compétences | `skills.stages` |
+| Email, GitHub, LinkedIn, CV | `site`, en haut de `content.ts` |
+| Titre du hero (les `*mots*` entre astérisques passent en or) | `hero.title` |
+| Parcours | `journey.education` / `journey.experience` |
+| Chiffres clés | `stats.items` |
+| Projets, onglets, détails | `projects.items` (champ `tab` : `shipped`, `data`, `academic`) |
+| Stack | `STACK_FAMILIES` |
 
-**Lier une compétence à une réalisation** : ajoute son identifiant (par exemple `'docker'`) dans le tableau `tags` de l'expérience, du projet ou du nœud du schéma. Le survol de la compétence mettra alors cette réalisation en évidence, et le compteur « utilisé dans N projets » se met à jour tout seul.
+**Captures et photo** : remplace les fichiers dans `assets/captures/` ou `assets/photo/`, lance `npm run images`. Pour une nouvelle capture, ajoute-la aussi dans [`scripts/images.mjs`](scripts/images.mjs) et [`src/assets/images.ts`](src/assets/images.ts).
 
-**Ajouter une expérience** : copie un objet de `timeline.items` (dans `fr` et dans `en`) avec un `id` unique. Le signal place automatiquement un nouveau point d'échantillon en face.
+**CV** : remplace `public/cv.pdf` en gardant le même nom.
 
-**Photo et CV** : remplace `src/assets/photo.jpg` (portrait, fond clair de préférence) et `public/cv.pdf` en gardant les mêmes noms.
+**Couleurs, typos, espacements** : [`src/styles/tokens.css`](src/styles/tokens.css).
 
-**Couleurs, typos, espacements** : tout est centralisé dans [`src/styles/tokens.css`](src/styles/tokens.css).
+## Formulaire de contact
 
-## Déploiement (Vercel)
+Le formulaire envoie vers l'URL de la variable d'environnement `VITE_FORM_ENDPOINT` (aucune clé dans le code).
 
-Le site est hébergé sur **Vercel** et servi sur **https://gastontraore.dev**. La configuration est dans [`vercel.json`](vercel.json) : preset Vite, build `npm run build`, dossier `dist`. La version de Node est fixée à 24 dans `package.json` (`engines`), pour que Vercel utilise la même version de npm que ton PC.
+1. Crée un formulaire gratuit sur https://formspree.io (adresse de réception : ton email).
+2. En local : copie `.env.example` en `.env.local` et colle l'URL (`https://formspree.io/f/xxxx`).
+3. Sur Vercel : *Project → Settings → Environment Variables* → `VITE_FORM_ENDPOINT` = la même URL, puis redéploie.
 
-Chaque `git push` sur `main` déclenche un nouveau déploiement automatique.
+Sans cette variable, le formulaire affiche un message invitant à écrire par email.
 
-Après une modification des dépendances (`npm install <paquet>`), commite toujours **`package.json` et `package-lock.json` ensemble**. Sinon le build Vercel échoue avec « not in sync ».
+## Déploiement (Vercel) et domaine
 
-Pour vérifier l'aperçu LinkedIn : https://www.linkedin.com/post-inspector/
+La configuration est dans [`vercel.json`](vercel.json) : preset Vite, `npm ci`, build `npm run build`, dossier `dist`. Node 24 (`engines`). Chaque `git push` sur `main` redéploie.
 
-## Accessibilité et mouvement
+Après `npm install <paquet>`, commite **`package.json` et `package-lock.json` ensemble**, sinon le build Vercel échoue (« not in sync »).
 
-- `prefers-reduced-motion` : pas de séquence d'intro, pas de défilement doux, le signal est affiché en entier, figé.
-- La séquence d'intro (≈ 2 s) s'interrompt à la première molette, touche ou touche d'écran.
-- L'étude de cas s'ouvre en dialogue (focus piégé, Échap pour fermer) et possède un lien direct : `#etude-smartfields`.
+**Brancher gastontraore.dev (DNS chez Sav.com)** :
+
+1. Vercel → projet → *Settings → Domains* → ajoute `gastontraore.dev` et `www.gastontraore.dev` (choisis la redirection `www` → domaine nu).
+2. Chez Sav.com → *Domains → gastontraore.dev → DNS / Manage DNS records*, supprime les anciens enregistrements A/AAAA/CNAME de la racine et de `www` (parking), puis ajoute :
+   - `A` · hôte `@` · valeur `76.76.21.21`
+   - `CNAME` · hôte `www` · valeur `cname.vercel-dns.com`
+
+   Si Vercel affiche d'autres valeurs dans *Domains*, utilise celles de Vercel.
+3. Attends la propagation (quelques minutes à quelques heures) : Vercel passe le domaine en « Valid Configuration » et émet le certificat HTTPS tout seul. `.dev` impose HTTPS, c'est normal.
+
+Vérifier l'aperçu LinkedIn : https://www.linkedin.com/post-inspector/
+
+## Accessibilité, mouvement, performance
+
+- `prefers-reduced-motion` : pas d'écran de chargement, pas de défilement doux, aucune apparition, hero en SVG statique.
+- Appareil faible (≤ 2 cœurs, ≤ 2 Go, économiseur de données, pas de WebGL) : hero en SVG statique.
+- La scène Three.js est chargée à part, à la première interaction ; le SVG identique s'affiche en attendant.
+- L'écran de chargement dure au plus 1,5 s, une fois par onglet.
+- Panneau « Détails » : `<dialog>` natif (focus piégé, Échap, retour du focus).
+- Preact remplace react-dom au build (alias dans `vite.config.ts`) : retirer le bloc `resolve.alias` pour revenir à React pur.
