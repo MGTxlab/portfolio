@@ -58,6 +58,12 @@ La configuration est dans [`vercel.json`](vercel.json) : preset Vite, `npm ci`, 
 
 Après `npm install <paquet>`, commite **`package.json` et `package-lock.json` ensemble**, sinon le build Vercel échoue (« not in sync »).
 
+Vercel utilise une version de npm plus récente que celle de Windows (npm 12), plus stricte sur le lock file. Après avoir ajouté ou retiré un paquet, régénère le lock avec cette version avant de commiter :
+
+```bash
+npx npm@latest install --package-lock-only --ignore-scripts
+```
+
 **Brancher gastontraore.dev (DNS chez Sav.com)** :
 
 1. Vercel → projet → *Settings → Domains* → ajoute `gastontraore.dev` et `www.gastontraore.dev` (choisis la redirection `www` → domaine nu).
