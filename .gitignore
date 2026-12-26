@@ -5,3 +5,7 @@ vite.log
 *.local
 preview.log
 *.tsbuildinfo
+
+# sources du brief
+portfolio-kit-gaston.zip
+PROMPT_CLAUDE_CODE.md
