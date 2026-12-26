@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 /**
  * Perf : le CSS (≈5 Ko gzip) est injecté dans le HTML au lieu d'être un fichier
- * bloquant, et la police des titres est préchargée (le nom est le LCP).
+ * bloquant, et les polices du premier écran sont préchargées.
  */
 function inlineCssAndPreloadFont(): Plugin {
   return {
@@ -26,9 +26,10 @@ function inlineCssAndPreloadFont(): Plugin {
           }
         }
       }
-      const font = Object.keys(bundle).find((n) => /sora-latin-wght-normal.*\.woff2$/.test(n))
-      if (font) {
-        src = src.replace('</title>', `</title>\n    <link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin />`)
+      // polices du premier écran : titres (Sora), texte (Inter), terminal et étiquettes (JetBrains Mono)
+      for (const re of [/sora-latin-wght-normal.*\.woff2$/, /inter-latin-wght-normal.*\.woff2$/, /jetbrains-mono-latin-wght-normal.*\.woff2$/, /jetbrains-mono-extra-wght-normal.*\.woff2$/]) {
+        const font = Object.keys(bundle).find((n) => re.test(n))
+        if (font) src = src.replace('</title>', `</title>\n    <link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin />`)
       }
       html.source = src
     },
@@ -62,4 +63,15 @@ export default defineConfig({
     emptyOutDir: true,
   },
   plugins: [react(), inlineCssAndPreloadFont(), logOutDir()],
+  // Le code reste du React (JSX, hooks). Au build, Preact (compatible React, ~12 Ko au lieu de ~200 Ko)
+  // le fait tourner : premier affichage bien plus rapide sur mobile. Retirer ce bloc pour revenir à react-dom.
+  resolve: {
+    alias: {
+      'react-dom/client': 'preact/compat/client',
+      'react-dom': 'preact/compat',
+      'react/jsx-runtime': 'preact/jsx-runtime',
+      'react/jsx-dev-runtime': 'preact/jsx-dev-runtime',
+      react: 'preact/compat',
+    },
+  },
 })

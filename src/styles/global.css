@@ -259,3 +259,10 @@ main[data-switching] { opacity: 0; }
 }
 
 canvas[data-sky][data-ready] { opacity: 1 !important; }
+
+/* Perf : les sections sous la ligne de flottaison ne sont mises en page qu'à l'approche.
+   La hauteur estimée (--cis) est remplacée par la vraie dès le premier rendu (mot-clé auto). */
+.defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--cis, 900px);
+}

@@ -15,7 +15,7 @@ const SECTION_TO_LINK: Record<string, NavId | null> = {
   contact: 'contact',
 }
 
-export function Nav() {
+export function Nav({ sectionsReady }: { sectionsReady: boolean }) {
   const { t, lang, toggle } = useI18n()
   const [active, setActive] = useState<NavId | null>(null)
   const [open, setOpen] = useState(false)
@@ -43,7 +43,7 @@ export function Nav() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [sectionsReady])
 
   // La bulle or glisse vers le lien actif
   const placeBubble = useCallback(() => {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../lib/i18n'
-import { gsap, reducedMotion, ScrollTrigger } from '../lib/motion'
+import { gsap, onNear, reducedMotion, ScrollTrigger } from '../lib/motion'
 import type { TabId } from '../content'
 import { ProjectCard } from './ProjectCard'
 import { ProjectPanel } from './ProjectPanel'
@@ -26,12 +26,18 @@ export function Projects() {
     if (!grid || reducedMotion()) return
     const cards = grid.querySelectorAll('[data-card]')
     const play = () =>
-      gsap.fromTo(cards, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08, clearProps: 'transform,opacity,visibility' })
+      gsap.fromTo(
+        cards,
+        { autoAlpha: 0, y: 24 },
+        { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08, clearProps: 'transform,opacity,visibility' },
+      )
     if (firstShow.current) {
       firstShow.current = false
       gsap.set(cards, { autoAlpha: 0, y: 24 })
-      const st = ScrollTrigger.create({ trigger: grid, start: 'top 85%', once: true, onEnter: play })
-      return () => st.kill()
+      return onNear(grid, () => {
+        const st = ScrollTrigger.create({ trigger: grid, start: 'top 85%', once: true, onEnter: play })
+        return () => st.kill()
+      })
     }
     const tween = play()
     return () => {
@@ -60,7 +66,7 @@ export function Projects() {
   }
 
   return (
-    <section id="projets" className="section" aria-labelledby="projects-title">
+    <section id="projets" className="section defer" style={{ '--cis': '1500px' } as React.CSSProperties} aria-labelledby="projects-title">
       <div className="container">
         <header className="section-head">
           <p className="eyebrow" data-reveal>

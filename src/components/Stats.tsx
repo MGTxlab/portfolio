@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useI18n } from '../lib/i18n'
-import { gsap, reducedMotion, ScrollTrigger } from '../lib/motion'
+import { gsap, onNear, reducedMotion, ScrollTrigger } from '../lib/motion'
 import s from './Stats.module.css'
 
 export function Stats() {
@@ -15,26 +15,28 @@ export function Stats() {
     if (!el || played.current || reducedMotion()) return
     const nums = Array.from(el.querySelectorAll<HTMLElement>('[data-count]'))
     nums.forEach((n) => (n.textContent = '0'))
-    const st = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 75%',
-      once: true,
-      onEnter: () => {
-        played.current = true
-        nums.forEach((n, i) => {
-          const target = Number(n.dataset.count)
-          const o = { v: 0 }
-          gsap.to(o, {
-            v: target,
-            duration: 1.8,
-            delay: i * 0.08,
-            ease: 'power3.out',
-            onUpdate: () => (n.textContent = fmt(Math.round(o.v))),
+    return onNear(el, () => {
+      const st = ScrollTrigger.create({
+        trigger: el,
+        start: 'top 75%',
+        once: true,
+        onEnter: () => {
+          played.current = true
+          nums.forEach((n, i) => {
+            const target = Number(n.dataset.count)
+            const o = { v: 0 }
+            gsap.to(o, {
+              v: target,
+              duration: 1.8,
+              delay: i * 0.08,
+              ease: 'power3.out',
+              onUpdate: () => (n.textContent = fmt(Math.round(o.v))),
+            })
           })
-        })
-      },
+        },
+      })
+      return () => st.kill()
     })
-    return () => st.kill()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -46,7 +48,13 @@ export function Stats() {
   }, [lang])
 
   return (
-    <section id="chiffres" className={`section bogolan ${s.section}`} ref={root} aria-labelledby="stats-title">
+    <section
+      id="chiffres"
+      className={`section bogolan defer ${s.section}`}
+      style={{ '--cis': '560px' } as React.CSSProperties}
+      ref={root}
+      aria-labelledby="stats-title"
+    >
       <div className="container">
         <header className="section-head">
           <p className="eyebrow" data-reveal>

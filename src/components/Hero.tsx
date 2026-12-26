@@ -28,13 +28,30 @@ export function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null)
   const [useWebGL] = useState(() => !shouldUseStaticHero())
   const [webglReady, setWebglReady] = useState(false)
+  const [armed, setArmed] = useState(false)
+
+  // La scène WebGL démarre à la première interaction (ou après 5 s) : le SVG identique s'affiche en attendant,
+  // et le chargement initial reste léger.
+  useEffect(() => {
+    if (!useWebGL || !ready) return
+    const events = ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'] as const
+    const arm = () => setArmed(true)
+    events.forEach((e) => window.addEventListener(e, arm, { once: true, passive: true }))
+    const timer = window.setTimeout(arm, 5000)
+    return () => {
+      clearTimeout(timer)
+      events.forEach((e) => window.removeEventListener(e, arm))
+    }
+  }, [useWebGL, ready])
 
   // Entrée du hero, jouée quand l'écran de chargement s'efface
   useEffect(() => {
     if (!ready || reducedMotion() || !root.current) return
     const ctx = gsap.context(() => {
+      // le titre (élément LCP) reste opaque : il ne fait que glisser
+      gsap.fromTo('#hero-title', { y: 24 }, { y: 0, duration: 0.9, ease: 'power3.out', delay: 0.05, clearProps: 'transform' })
       gsap.fromTo(
-        '[data-hero]',
+        '[data-hero]:not(#hero-title)',
         { autoAlpha: 0, y: 24 },
         { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.05, clearProps: 'transform' },
       )
@@ -49,7 +66,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
   return (
     <section id="accueil" className={s.hero} ref={root} aria-labelledby="hero-title">
-      {useWebGL && ready && <Sky anchorId="hero-visual" onReady={() => setWebglReady(true)} />}
+      {useWebGL && ready && armed && <Sky anchorId="hero-visual" onReady={() => setWebglReady(true)} />}
       <div className={`container ${s.grid}`}>
         <div className={s.copy}>
           <p className="eyebrow" data-hero>

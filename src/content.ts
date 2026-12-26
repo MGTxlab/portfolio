@@ -196,7 +196,7 @@ const fr: Content = {
           period: '2022 – 2024',
           title: 'Classes préparatoires intégrées',
           org: 'SUPMTI Rabat',
-          detail: 'Mention Très Bien en 1ʳᵉ année',
+          detail: 'Mention Très Bien en 1re année',
         },
         { period: '2019 – 2020', title: 'Baccalauréat Sciences exactes', org: 'Lycée Ibrahima Ly (Mali)' },
       ],

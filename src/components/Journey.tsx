@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useI18n } from '../lib/i18n'
-import { gsap, reducedMotion } from '../lib/motion'
+import { gsap, onNear, reducedMotion } from '../lib/motion'
 import type { TimelineEntry } from '../content'
 import s from './Journey.module.css'
 
@@ -35,20 +35,28 @@ export function Journey() {
   // La ligne de temps se trace au fil du défilement
   useEffect(() => {
     if (reducedMotion() || !root.current) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('[data-rail]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { scaleY: 0 },
-          { scaleY: 1, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top 75%', end: 'bottom 55%', scrub: 0.6 } },
-        )
-      })
-    }, root)
-    return () => ctx.revert()
+    return onNear(root.current, () => {
+      const ctx = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>('[data-rail]').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { scaleY: 0 },
+            { scaleY: 1, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top 75%', end: 'bottom 55%', scrub: 0.6 } },
+          )
+        })
+      }, root)
+      return () => ctx.revert()
+    })
   }, [])
 
   return (
-    <section id="parcours" className="section" ref={root} aria-labelledby="journey-title">
+    <section
+      id="parcours"
+      className="section defer"
+      style={{ '--cis': '1100px' } as React.CSSProperties}
+      ref={root}
+      aria-labelledby="journey-title"
+    >
       <div className="container">
         <header className="section-head">
           <p className="eyebrow" data-reveal>
