@@ -243,3 +243,19 @@ main[data-switching] { opacity: 0; }
   }
   .pulse::after { display: none; }
 }
+
+/* Curseur clignotant (texte qui s'écrit, terminal) */
+.caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--gold);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+canvas[data-sky][data-ready] { opacity: 1 !important; }

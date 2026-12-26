@@ -47,7 +47,7 @@ export interface Content {
   nav: { home: string; about: string; journey: string; projects: string; contact: string }
   hero: {
     eyebrow: string
-    title: string
+    title: string // *mots* = mis en valeur en or
     subtitle: string
     rolesPrefix: string
     roles: string[]
@@ -151,7 +151,7 @@ const fr: Content = {
   nav: { home: 'Accueil', about: 'À propos', journey: 'Parcours', projects: 'Projets', contact: 'Contact' },
   hero: {
     eyebrow: '// Data Science · IoT · Full-Stack',
-    title: 'Je transforme des données de terrain en produits qui tournent en production.',
+    title: 'Je transforme des *données de terrain* en produits qui tournent *en production*.',
     subtitle:
       'Élève-ingénieur à SUPMTI Rabat, option Data Science & IoT. Je construis toute la chaîne : capteurs, données, modèles et applications web déployées.',
     rolesPrefix: 'Aujourd’hui :',
@@ -449,7 +449,7 @@ const en: Content = {
   nav: { home: 'Home', about: 'About', journey: 'Journey', projects: 'Projects', contact: 'Contact' },
   hero: {
     eyebrow: '// Data Science · IoT · Full-Stack',
-    title: 'I turn field data into products that run in production.',
+    title: 'I turn *field data* into products that run *in production*.',
     subtitle:
       'Engineering student at SUPMTI Rabat, Data Science & IoT track. I build the whole chain: sensors, data, models and deployed web apps.',
     rolesPrefix: 'Today:',

@@ -20,7 +20,7 @@
   --f-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  --t-hero: clamp(2.1rem, 1.2rem + 3.6vw, 4.1rem);
+  --t-hero: clamp(2rem, 1.15rem + 2.9vw, 3.6rem);
   --t-h2: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
   --t-h3: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
   --t-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);

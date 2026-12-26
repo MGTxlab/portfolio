@@ -3,6 +3,7 @@ import { useI18n } from './lib/i18n'
 import { initReveals, startSmoothScroll } from './lib/motion'
 import { Loader, shouldShowLoader } from './components/Loader'
 import { Nav } from './components/Nav'
+import { Hero } from './components/Hero'
 import { Footer } from './components/Footer'
 
 export default function App() {
@@ -28,11 +29,7 @@ export default function App() {
       </a>
       <Nav />
       <main id="main" data-ready={ready || undefined}>
-        <section id="accueil" className="section">
-          <div className="container">
-            <h1>{t.hero.title}</h1>
-          </div>
-        </section>
+        <Hero ready={ready} />
       </main>
       <Footer />
     </>

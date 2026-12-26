@@ -45,7 +45,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
       const p = Math.min(1, (now - start) / DURATION)
       const eased = 1 - Math.pow(1 - p, 3)
       const v = Math.round(eased * 100)
-      if (countRef.current) countRef.current.textContent = String(v).padStart(3, '0')
+      if (countRef.current) countRef.current.textContent = String(v)
       if (barRef.current) barRef.current.style.transform = `scaleX(${eased})`
       if (p < 1) raf = requestAnimationFrame(tick)
       else window.setTimeout(finish, 120)
@@ -62,7 +62,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
     <div className={`${s.loader} ${leaving ? s.leaving : ''}`} aria-hidden="true">
       <div className={s.box}>
         <p className={s.count}>
-          <span ref={countRef}>000</span>
+          <span ref={countRef}>0</span>
           <span className={s.pct}>%</span>
         </p>
         <span className={s.track}>
