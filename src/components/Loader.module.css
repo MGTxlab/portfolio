@@ -17,7 +17,7 @@
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
-.pct { color: var(--gold); font-size: 0.5em; margin-left: 0.1em; }
+.pct { color: var(--gold-text); font-size: 0.5em; margin-left: 0.1em; }
 .track {
   display: block;
   height: 2px;
@@ -39,4 +39,4 @@
   font-size: var(--t-mono);
   color: var(--muted);
 }
-.prompt { color: var(--gold); }
+.prompt { color: var(--gold-text); }

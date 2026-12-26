@@ -27,7 +27,7 @@ export function NetworkStatic({ className, hidden }: { className?: string; hidde
           <stop offset="1" stopColor="#1fa36b" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <g stroke="#7f978c" strokeOpacity="0.28" strokeWidth="1">
+      <g style={{ stroke: 'var(--net-line)' }} strokeOpacity="0.32" strokeWidth="1">
         {net.edges.map(([a, b]) => (
           <line key={`${a}-${b}`} x1={px(net.nodes[a].x)} y1={px(-net.nodes[a].y)} x2={px(net.nodes[b].x)} y2={px(-net.nodes[b].y)} />
         ))}
@@ -39,7 +39,7 @@ export function NetworkStatic({ className, hidden }: { className?: string; hidde
         return (
           <g key={i} opacity={0.55 + depth * 0.45}>
             {(n.gateway || lit) && <circle cx={px(n.x)} cy={px(-n.y)} r={r * 4} fill={n.gateway ? 'url(#ns-glow-g)' : 'url(#ns-glow)'} opacity="0.5" />}
-            <circle cx={px(n.x)} cy={px(-n.y)} r={r} fill={n.gateway ? '#1fa36b' : lit ? '#e8b33d' : '#9fb3a9'} />
+            <circle cx={px(n.x)} cy={px(-n.y)} r={r} fill={n.gateway ? '#1fa36b' : lit ? '#e8b33d' : undefined} style={n.gateway || lit ? undefined : { fill: 'var(--net-node)' }} />
           </g>
         )
       })}

@@ -9,7 +9,7 @@
   padding: 1.6rem 1.4rem 1.5rem;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(17, 26, 23, 0.9), rgba(10, 16, 14, 0.85));
+  background: var(--card-bg);
   overflow: hidden;
 }
 .card::before {
@@ -32,7 +32,7 @@
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
-.suffix { color: var(--gold); }
+.suffix { color: var(--gold-text); }
 .label { margin-top: 0.8rem; font-size: 0.96rem; font-weight: 500; }
 .sub { margin-top: 0.2rem; font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
 

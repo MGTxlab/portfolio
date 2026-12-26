@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useI18n } from '../lib/i18n'
 import { lockScroll, scrollToId } from '../lib/motion'
+import { useTheme } from '../lib/theme'
+import { MoonIcon, SunIcon } from './Icons'
 import s from './Nav.module.css'
 
 type NavId = 'a-propos' | 'parcours' | 'projets' | 'contact'
@@ -17,6 +19,7 @@ const SECTION_TO_LINK: Record<string, NavId | null> = {
 
 export function Nav({ sectionsReady }: { sectionsReady: boolean }) {
   const { t, lang, toggle } = useI18n()
+  const { theme, toggle: toggleTheme } = useTheme()
   const [active, setActive] = useState<NavId | null>(null)
   const [open, setOpen] = useState(false)
   const listRef = useRef<HTMLUListElement>(null)
@@ -122,6 +125,16 @@ export function Nav({ sectionsReady }: { sectionsReady: boolean }) {
           <span aria-hidden="true" className={lang === 'fr' ? s.on : ''}>FR</span>
           <span aria-hidden="true" className={s.sep}>/</span>
           <span aria-hidden="true" className={lang === 'en' ? s.on : ''}>EN</span>
+        </button>
+
+        <button
+          type="button"
+          className={s.theme}
+          onClick={toggleTheme}
+          aria-label={theme === 'light' ? t.a11y.toDark : t.a11y.toLight}
+          title={theme === 'light' ? t.a11y.toDark : t.a11y.toLight}
+        >
+          {theme === 'light' ? <MoonIcon /> : <SunIcon />}
         </button>
 
         <button

@@ -7,7 +7,16 @@
     <meta name="description" content="Élève-ingénieur Data Science & IoT à SUPMTI Rabat. Capteurs, données, modèles et applications web en production. Disponible pour un stage PFE de 4 à 6 mois dès février 2027." />
     <meta name="author" content="Mamadou dit Gaston TRAORÉ" />
     <meta name="theme-color" content="#070B0A" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- thème mémorisé appliqué avant le premier affichage (évite un flash) -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#FFFFFF')
+        }
+      } catch (e) {}
+    </script>
     <link rel="canonical" href="https://gastontraore.dev/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

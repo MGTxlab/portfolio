@@ -17,10 +17,10 @@
   padding: 6px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: rgba(13, 20, 18, 0.62);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 40px -12px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .logo {
@@ -81,9 +81,22 @@
   color: var(--muted);
   transition: background-color var(--dur) var(--ease-out);
 }
-.lang:hover { background: rgba(255, 255, 255, 0.05); }
-.lang .on { color: var(--gold); font-weight: 700; }
+.lang:hover { background: var(--hover-bg); }
+.lang .on { color: var(--gold-text); font-weight: 700; }
 .sep { opacity: 0.4; }
+
+.theme {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out), transform 400ms var(--ease-spring);
+}
+.theme svg { width: 18px; height: 18px; }
+.theme:hover { color: var(--gold-text); background: var(--hover-bg); }
+.theme:active { transform: rotate(-30deg) scale(0.92); }
 
 .burger {
   display: none;
@@ -120,10 +133,10 @@
   padding: 0.6rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-strong);
-  background: rgba(13, 20, 18, 0.92);
+  background: var(--glass-strong);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 30px 60px -20px var(--shadow);
 }
 .sheet a {
   display: flex;
@@ -135,8 +148,8 @@
   font-size: 1.35rem;
   font-weight: 600;
 }
-.sheet a[aria-current] { color: var(--gold); }
-.sheet a:hover { background: rgba(255, 255, 255, 0.04); }
+.sheet a[aria-current] { color: var(--gold-text); }
+.sheet a:hover { background: var(--hover-bg); }
 .sheet[data-open] li { animation: sheetIn 320ms var(--ease-out) both; }
 @keyframes sheetIn { from { opacity: 0; transform: translateY(-6px); } }
 .sheetIndex { font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); }

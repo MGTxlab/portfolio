@@ -24,7 +24,7 @@
   justify-content: space-between;
   gap: 0.8rem 2rem;
 }
-.thanks { font-family: var(--f-mono); font-size: var(--t-mono); color: var(--gold); }
+.thanks { font-family: var(--f-mono); font-size: var(--t-mono); color: var(--gold-text); }
 .meaning { color: var(--muted); }
 .top {
   display: inline-flex;
@@ -35,7 +35,7 @@
   transition: color var(--dur) var(--ease-out);
 }
 .top svg { width: 16px; height: 16px; transition: transform var(--dur) var(--ease-out); }
-.top:hover { color: var(--gold); }
+.top:hover { color: var(--gold-text); }
 .top:hover svg { transform: translateY(-3px); }
 @media (max-width: 640px) {
   .inner { flex-direction: column; align-items: flex-start; }

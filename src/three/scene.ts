@@ -13,6 +13,7 @@ import {
   Group,
   LineBasicMaterial,
   LineSegments,
+  NormalBlending,
   PerspectiveCamera,
   Points,
   Scene,
@@ -22,11 +23,18 @@ import {
 } from 'three'
 import { buildNetwork } from '../lib/network'
 
-const GOLD = new Color('#e8b33d')
-const GOLD_SOFT = new Color('#f3ce73')
-const GREEN = new Color('#1fa36b')
-const NODE = new Color('#7f978c')
-const STAR = new Color('#cfe0d7')
+// Palettes : points lumineux (fusion additive) sur fond nuit, points foncés (fusion normale) sur fond blanc
+const PALETTES = {
+  dark: { gold: '#e8b33d', goldSoft: '#f3ce73', green: '#1fa36b', node: '#7f978c', star: '#cfe0d7', starAlpha: 1 },
+  light: { gold: '#c08a12', goldSoft: '#b8860b', green: '#12855a', node: '#5f786c', star: '#8fa39a', starAlpha: 0.6 },
+}
+// instances partagées, mises à jour en place au changement de thème
+const GOLD = new Color()
+const GOLD_SOFT = new Color()
+const GREEN = new Color()
+const NODE = new Color()
+const STAR = new Color()
+const isLight = () => document.documentElement.dataset.theme === 'light'
 
 const pointVertex = /* glsl */ `
   attribute float aSize;
@@ -36,6 +44,7 @@ const pointVertex = /* glsl */ `
   uniform float uPixelRatio;
   uniform float uTime;
   uniform float uTwinkle;
+  uniform float uAlpha;
   varying vec3 vColor;
   varying float vAlpha;
   void main() {
@@ -44,7 +53,7 @@ const pointVertex = /* glsl */ `
     float tw = mix(1.0, 0.55 + 0.45 * sin(uTime * (0.6 + aPhase) + aPhase * 12.0), uTwinkle);
     gl_PointSize = aSize * uPixelRatio * (6.0 / -mv.z);
     vColor = aColor;
-    vAlpha = aAlpha * tw;
+    vAlpha = aAlpha * tw * uAlpha;
   }
 `
 const pointFragment = /* glsl */ `
@@ -63,7 +72,7 @@ function pointsMaterial(pixelRatio: number, twinkle: number) {
   return new ShaderMaterial({
     vertexShader: pointVertex,
     fragmentShader: pointFragment,
-    uniforms: { uPixelRatio: { value: pixelRatio }, uTime: { value: 0 }, uTwinkle: { value: twinkle } },
+    uniforms: { uPixelRatio: { value: pixelRatio }, uTime: { value: 0 }, uTwinkle: { value: twinkle }, uAlpha: { value: 1 } },
     transparent: true,
     depthWrite: false,
     blending: AdditiveBlending,
@@ -91,6 +100,7 @@ export function createScene({ canvas, anchor, compact }: SceneOptions) {
   /* ---------- Ciel de particules ---------- */
   const starCount = compact ? 320 : 700
   const starGeo = new BufferGeometry()
+  const starGold = new Uint8Array(starCount)
   {
     const pos = new Float32Array(starCount * 3)
     const col = new Float32Array(starCount * 3)
@@ -101,8 +111,7 @@ export function createScene({ canvas, anchor, compact }: SceneOptions) {
       pos[i * 3] = (Math.random() * 2 - 1) * 14
       pos[i * 3 + 1] = -16 + Math.random() * 26
       pos[i * 3 + 2] = -3 - Math.random() * 12
-      const c = Math.random() < 0.07 ? GOLD_SOFT : STAR
-      col.set([c.r, c.g, c.b], i * 3)
+      starGold[i] = Math.random() < 0.07 ? 1 : 0
       size[i] = 1.5 + Math.random() * 3.5
       alpha[i] = 0.25 + Math.random() * 0.55
       phase[i] = Math.random()
@@ -170,8 +179,6 @@ export function createScene({ canvas, anchor, compact }: SceneOptions) {
   const pulseSize = new Float32Array(P)
   const pulseAlpha = new Float32Array(P)
   for (let i = 0; i < P; i++) {
-    const c = i % 4 === 0 ? GREEN : GOLD
-    pulseCol.set([c.r, c.g, c.b], i * 3)
     pulseSize[i] = 16
   }
   pulseGeo.setAttribute('position', new BufferAttribute(pulsePos, 3))
@@ -181,6 +188,37 @@ export function createScene({ canvas, anchor, compact }: SceneOptions) {
   pulseGeo.setAttribute('aPhase', new BufferAttribute(new Float32Array(P), 1))
   const pulseMat = pointsMaterial(pixelRatio, 0)
   group.add(new Points(pulseGeo, pulseMat))
+
+  /* ---------- Thème ---------- */
+  let light = false
+  const applyTheme = () => {
+    light = isLight()
+    const p = light ? PALETTES.light : PALETTES.dark
+    GOLD.set(p.gold)
+    GOLD_SOFT.set(p.goldSoft)
+    GREEN.set(p.green)
+    NODE.set(p.node)
+    STAR.set(p.star)
+    const col = starGeo.attributes.aColor.array as Float32Array
+    for (let i = 0; i < starCount; i++) {
+      const c = starGold[i] ? GOLD_SOFT : STAR
+      col.set([c.r, c.g, c.b], i * 3)
+    }
+    starGeo.attributes.aColor.needsUpdate = true
+    for (let i = 0; i < P; i++) {
+      const c = i % 4 === 0 ? GREEN : GOLD
+      pulseCol.set([c.r, c.g, c.b], i * 3)
+    }
+    pulseGeo.attributes.aColor.needsUpdate = true
+    starMat.uniforms.uAlpha.value = p.starAlpha
+    for (const m of [starMat, nodeMat, pulseMat, lineMat]) {
+      m.blending = light ? NormalBlending : AdditiveBlending
+      m.needsUpdate = true
+    }
+  }
+  applyTheme()
+  const themeObserver = new MutationObserver(applyTheme)
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
   /* ---------- Entrées ---------- */
   const mouse = { x: -9999, y: -9999, nx: 0, ny: 0, sx: 0, sy: 0 }
@@ -267,11 +305,12 @@ export function createScene({ canvas, anchor, compact }: SceneOptions) {
       for (let e = 0; e < E; e++) {
         const [a, b] = net.edges[e]
         const h = Math.max(hover[a], hover[b])
-        const base = 0.11 * intro
-        mixed.copy(NODE).multiplyScalar(base).lerp(GOLD, h * 0.75 * intro)
+        if (light) mixed.copy(NODE).lerp(GOLD, h * 0.85)
+        else mixed.copy(NODE).multiplyScalar(0.11 * intro).lerp(GOLD, h * 0.75 * intro)
         lineCol.set([mixed.r, mixed.g, mixed.b, mixed.r, mixed.g, mixed.b], e * 6)
       }
       lineGeo.attributes.color.needsUpdate = true
+      lineMat.opacity = light ? 0.5 * intro : 1
 
       // impulsions : voyagent d'un nœud à un voisin, puis repartent
       for (let i = 0; i < P; i++) {
@@ -305,6 +344,7 @@ export function createScene({ canvas, anchor, compact }: SceneOptions) {
 
   return {
     dispose() {
+      themeObserver.disconnect()
       renderer.setAnimationLoop(null)
       window.removeEventListener('pointermove', onPointer)
       document.documentElement.removeEventListener('pointerleave', onLeave)

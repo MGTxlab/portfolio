@@ -42,7 +42,7 @@ export interface TimelineEntry {
 
 export interface Content {
   meta: { title: string; description: string }
-  a11y: { skip: string; mainNav: string; langSwitch: string; openMenu: string; closeMenu: string }
+  a11y: { skip: string; mainNav: string; langSwitch: string; openMenu: string; closeMenu: string; toLight: string; toDark: string }
   loader: { line: string }
   nav: { home: string; about: string; journey: string; projects: string; contact: string }
   hero: {
@@ -146,6 +146,8 @@ const fr: Content = {
     langSwitch: 'Switch to English',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
+    toLight: 'Passer au thème clair',
+    toDark: 'Passer au thème sombre',
   },
   loader: { line: 'initialisation des capteurs…' },
   nav: { home: 'Accueil', about: 'À propos', journey: 'Parcours', projects: 'Projets', contact: 'Contact' },
@@ -444,6 +446,8 @@ const en: Content = {
     langSwitch: 'Passer en français',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
+    toLight: 'Switch to light theme',
+    toDark: 'Switch to dark theme',
   },
   loader: { line: 'initialising sensors…' },
   nav: { home: 'Home', about: 'About', journey: 'Journey', projects: 'Projects', contact: 'Contact' },

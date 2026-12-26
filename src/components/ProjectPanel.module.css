@@ -13,7 +13,7 @@
   color: var(--text);
   overflow-y: auto;
   overscroll-behavior: contain;
-  box-shadow: -40px 0 80px -30px rgba(0, 0, 0, 0.8);
+  box-shadow: -40px 0 80px -30px var(--shadow);
 }
 .panel[open] { animation: panelIn 420ms var(--ease-out) both; }
 .panel[data-closing] { animation: panelOut 220ms ease-in both; }
@@ -56,7 +56,7 @@
 .points li {
   position: relative;
   padding-left: 1.3rem;
-  color: #c8d2cd;
+  color: var(--text-soft);
   line-height: 1.6;
 }
 .points li::before {
@@ -71,6 +71,6 @@
   transform: rotate(45deg);
 }
 .block { margin-top: 1.6rem; }
-.label { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.55rem; }
+.label { font-family: var(--f-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 0.55rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .inner > :global(.btn) { margin-top: 2rem; }

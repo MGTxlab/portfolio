@@ -19,12 +19,12 @@
   padding-bottom: 2px;
   transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
 }
-.email svg { width: 20px; height: 20px; color: var(--gold); flex: none; }
-.email:hover { color: var(--gold-soft); border-color: var(--gold); }
-.copy[data-copied] { border-color: rgba(31, 163, 107, 0.6); color: #3fd393; }
+.email svg { width: 20px; height: 20px; color: var(--gold-text); flex: none; }
+.email:hover { color: var(--gold-text-soft); border-color: var(--gold); }
+.copy[data-copied] { border-color: rgba(31, 163, 107, 0.6); color: var(--green-text); }
 .links { display: flex; gap: 0.5rem; margin-top: 1.4rem; }
 .location { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.4rem; color: var(--muted); font-size: 0.95rem; }
-.location svg { width: 18px; height: 18px; color: var(--gold); }
+.location svg { width: 18px; height: 18px; color: var(--gold-text); }
 
 .form {
   display: grid;
@@ -32,18 +32,18 @@
   padding: clamp(1.3rem, 1rem + 1.5vw, 2rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(17, 26, 23, 0.92), rgba(10, 16, 14, 0.9));
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  background: var(--card-bg);
+  box-shadow: 0 40px 80px -40px var(--shadow);
 }
 .field { display: grid; gap: 0.4rem; }
-.field label { font-size: 0.86rem; font-weight: 500; color: #c8d2cd; }
+.field label { font-size: 0.86rem; font-weight: 500; color: var(--text-soft); }
 .field input,
 .field textarea {
   width: 100%;
   padding: 0.8rem 0.95rem;
   border-radius: 12px;
   border: 1px solid var(--border-strong);
-  background: rgba(7, 11, 10, 0.7);
+  background: var(--input-bg);
   font-size: 1rem;
   line-height: 1.5;
   transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
@@ -59,9 +59,9 @@
 .form :global(.btn:disabled) { opacity: 0.7; cursor: progress; }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .status { min-height: 1.5em; font-size: 0.92rem; }
-.status[data-status='success'] { color: #3fd393; }
+.status[data-status='success'] { color: var(--green-text); }
 .status[data-status='error'],
-.status[data-status='unconfigured'] { color: #f0a3a3; }
+.status[data-status='unconfigured'] { color: var(--red-text); }
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: minmax(0, 1fr); }

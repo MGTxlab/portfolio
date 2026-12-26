@@ -1,7 +1,8 @@
 .term {
   width: 100%;
   border-radius: 14px;
-  border: 1px solid var(--border-strong);
+  /* le terminal reste sombre dans les deux thèmes */
+  border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(9, 14, 12, 0.78);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -13,10 +14,10 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.55rem 0.85rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--f-mono);
   font-size: 0.7rem;
-  color: var(--muted);
+  color: #93a39b;
 }
 .dots { display: inline-flex; gap: 5px; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
@@ -52,11 +53,16 @@
 @keyframes lineIn {
   from { opacity: 0; transform: translateY(6px); }
 }
-.tag { color: var(--gold); }
+.tag { color: #e8b33d; }
 .tagMqtt { color: #3fd393; }
 .ok { color: #3fd393; }
-.prompt { color: var(--gold); }
+.prompt { color: #e8b33d; }
 
 @media (max-width: 520px) {
   .body { white-space: pre-wrap; height: calc(9 * 1.7em + 1.4rem); }
+}
+
+:root[data-theme='light'] .term {
+  background: #0f1714;
+  box-shadow: 0 24px 50px -24px rgba(16, 28, 22, 0.45);
 }

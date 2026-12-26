@@ -15,6 +15,31 @@
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
 
+  /* Variables de thème (sombre par défaut) */
+  --gold-text: var(--gold);
+  --gold-text-soft: var(--gold-soft);
+  --green-text: #3fd393;
+  --green-soft-text: #c9eedd;
+  --red-text: #f0a3a3;
+  --text-soft: #c8d2cd;
+  --glass: rgba(13, 20, 18, 0.62);
+  --glass-strong: rgba(13, 20, 18, 0.92);
+  --card-bg: linear-gradient(180deg, var(--surface), #0c1311);
+  --input-bg: rgba(7, 11, 10, 0.7);
+  --chip-bg: rgba(255, 255, 255, 0.025);
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --count-bg: rgba(255, 255, 255, 0.06);
+  --badge-bg: rgba(7, 11, 10, 0.72);
+  --shadow: rgba(0, 0, 0, 0.85);
+  --em-gradient: linear-gradient(100deg, var(--gold-soft), var(--gold) 55%, #d9962a);
+  --signal: var(--gold);
+  --net-node: #9fb3a9;
+  --net-line: #7f978c;
+  --scrollbar: #2a3833;
+  --pattern-filter: none;
+  --pattern-opacity: 0.03;
+  color-scheme: dark;
+
   /* Typo */
   --f-display: 'Sora Variable', 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -40,4 +65,40 @@
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --dur-fast: 160ms;
   --dur: 320ms;
+}
+
+/* Thème clair : fond blanc, mêmes accents or / vert, textes d'accent assombris pour rester lisibles (WCAG AA) */
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --bg-2: #f4f7f3;
+  --surface: #ffffff;
+  --surface-2: #edf2ee;
+  --text: #0e1512;
+  --muted: #56655e;
+  --border: rgba(14, 21, 18, 0.1);
+  --border-strong: rgba(14, 21, 18, 0.18);
+
+  --gold-text: #8a5d00;
+  --gold-text-soft: #8a5d00;
+  --green-text: #0b7a4b;
+  --green-soft-text: #0b5e3a;
+  --red-text: #b42318;
+  --text-soft: #2f3d37;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.96);
+  --card-bg: linear-gradient(180deg, #ffffff, #f6f9f5);
+  --input-bg: #ffffff;
+  --chip-bg: rgba(14, 21, 18, 0.03);
+  --hover-bg: rgba(14, 21, 18, 0.05);
+  --count-bg: rgba(14, 21, 18, 0.07);
+  --badge-bg: rgba(255, 255, 255, 0.9);
+  --shadow: rgba(16, 28, 22, 0.16);
+  --em-gradient: linear-gradient(100deg, #c58a10, #a56f00 55%, #8a5d00);
+  --signal: #c99212;
+  --net-node: #5f786c;
+  --net-line: #6b8579;
+  --scrollbar: #c9d2cd;
+  --pattern-filter: invert(1);
+  --pattern-opacity: 0.04;
+  color-scheme: light;
 }
