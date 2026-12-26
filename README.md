@@ -40,7 +40,9 @@ Si Playwright réclame un navigateur : `npx playwright install chromium`.
 
 **CV** : remplace `public/cv.pdf` en gardant le même nom.
 
-**Couleurs, typos, espacements** : [`src/styles/tokens.css`](src/styles/tokens.css).
+**Couleurs, typos, espacements** : [`src/styles/tokens.css`](src/styles/tokens.css). Le thème clair est défini dans le bloc `:root[data-theme='light']` du même fichier ; le choix du visiteur est mémorisé (sombre par défaut).
+
+**L'éclair** (signal doré qui se trace au défilement) : [`src/components/SignalRail.tsx`](src/components/SignalRail.tsx). L'état du signal de chaque section se règle avec l'attribut `data-signal-state` (`raw`, `filtered`, `stepped`, `calm`).
 
 ## Formulaire de contact
 

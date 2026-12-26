@@ -10,6 +10,7 @@ import { Stats } from './components/Stats'
 import { Projects } from './components/Projects'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
+import { SignalRail } from './components/SignalRail'
 
 export default function App() {
   const { t } = useI18n()
@@ -59,6 +60,7 @@ export default function App() {
         <Hero ready={ready} />
         {rest && (
           <>
+            <SignalRail />
             <About />
             <Journey />
             <Stats />

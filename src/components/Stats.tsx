@@ -49,7 +49,7 @@ export function Stats() {
 
   return (
     <section
-      id="chiffres"
+      id="chiffres" data-signal-state="stepped"
       className={`section bogolan defer ${s.section}`}
       style={{ '--cis': '560px' } as React.CSSProperties}
       ref={root}

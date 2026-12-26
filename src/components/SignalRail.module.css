@@ -1,0 +1,87 @@
+.svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* trajet à venir : pointillés discrets */
+.track {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+/* halo du tracé (trait large et transparent : moins coûteux qu'un filtre flou) */
+.glow {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 6;
+  stroke-opacity: 0.14;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.draw {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.origin { fill: var(--signal); }
+
+.halo { fill: var(--signal); opacity: 0.22; }
+.core { fill: var(--signal); }
+
+/* points d'échantillon : s'allument au passage du signal */
+.dot .ring {
+  fill: var(--bg);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  transition: stroke var(--dur) var(--ease-out);
+}
+.dot .core { fill: var(--border-strong); transition: fill var(--dur) var(--ease-out); }
+.dot.on .ring { stroke: var(--signal); }
+.dot.on .core { fill: var(--signal); }
+
+/* point de décision (contact) */
+.end .core,
+.end .halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 500ms var(--ease-out), opacity 500ms, fill 300ms;
+}
+.end .core { fill: var(--border-strong); }
+.end .halo { opacity: 0; }
+.end.on .core { fill: var(--signal); }
+.end.on .halo { opacity: 0.25; transform: scale(1.25); }
+
+/* tête de l'éclair : étincelle qui crépite */
+.head { transition: opacity 200ms linear; }
+.headGlow { fill: var(--signal); opacity: 0.12; }
+.spark {
+  fill: #fff8e1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crackle 0.9s steps(1) infinite;
+}
+:root[data-theme='light'] .spark { fill: var(--signal); }
+.head .halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flicker 1.4s ease-in-out infinite;
+}
+@keyframes crackle {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.35); }
+  35% { transform: scale(0.85); }
+  55% { transform: scale(1.2); }
+  80% { transform: scale(0.95); }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 0.22; transform: scale(1); }
+  45% { opacity: 0.4; transform: scale(1.45); }
+  60% { opacity: 0.18; transform: scale(0.9); }
+}

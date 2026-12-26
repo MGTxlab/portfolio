@@ -51,7 +51,7 @@ export function Journey() {
 
   return (
     <section
-      id="parcours"
+      id="parcours" data-signal-state="filtered"
       className="section defer"
       style={{ '--cis': '1100px' } as React.CSSProperties}
       ref={root}

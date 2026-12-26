@@ -7,7 +7,7 @@ import s from './About.module.css'
 export function About() {
   const { t } = useI18n()
   return (
-    <section id="a-propos" className="section bogolan defer" style={{ '--cis': '1000px' } as React.CSSProperties} aria-labelledby="about-title">
+    <section id="a-propos" data-signal-state="raw" className="section bogolan defer" style={{ '--cis': '1000px' } as React.CSSProperties} aria-labelledby="about-title">
       <div className={`container ${s.grid}`}>
         <figure className={s.figure} data-reveal>
           <div className={s.frame}>

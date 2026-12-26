@@ -66,7 +66,7 @@ export function Projects() {
   }
 
   return (
-    <section id="projets" className="section defer" style={{ '--cis': '1500px' } as React.CSSProperties} aria-labelledby="projects-title">
+    <section id="projets" data-signal-state="filtered" className="section defer" style={{ '--cis': '1500px' } as React.CSSProperties} aria-labelledby="projects-title">
       <div className="container">
         <header className="section-head">
           <p className="eyebrow" data-reveal>

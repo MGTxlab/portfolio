@@ -64,7 +64,7 @@ export function Contact() {
     status === 'success' ? t.contact.success : status === 'error' ? t.contact.error : status === 'unconfigured' ? t.contact.notConfigured : ''
 
   return (
-    <section id="contact" className={`section bogolan defer ${s.section}`} style={{ '--cis': '900px' } as React.CSSProperties} aria-labelledby="contact-title">
+    <section id="contact" data-signal-state="calm" className={`section bogolan defer ${s.section}`} style={{ '--cis': '900px' } as React.CSSProperties} aria-labelledby="contact-title">
       <div className={`container ${s.grid}`}>
         <div>
           <p className="eyebrow" data-reveal>
