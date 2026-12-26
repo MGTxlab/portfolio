@@ -89,7 +89,7 @@ main { position: relative; z-index: 1; transition: opacity var(--dur-fast) linea
   z-index: -1;
   background-image: url('../assets/bogolan.svg');
   background-size: 168px 168px;
-  opacity: 0.035;
+  opacity: 0.03;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);

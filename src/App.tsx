@@ -8,6 +8,7 @@ import { About } from './components/About'
 import { Journey } from './components/Journey'
 import { Stats } from './components/Stats'
 import { Projects } from './components/Projects'
+import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
         <Journey />
         <Stats />
         <Projects />
+        <Contact />
       </main>
       <Footer />
     </>
