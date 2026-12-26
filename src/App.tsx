@@ -6,6 +6,7 @@ import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
 import { Journey } from './components/Journey'
+import { Stats } from './components/Stats'
 import { Footer } from './components/Footer'
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
         <Hero ready={ready} />
         <About />
         <Journey />
+        <Stats />
       </main>
       <Footer />
     </>
