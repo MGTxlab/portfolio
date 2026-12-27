@@ -71,14 +71,22 @@
 }
 .socials { display: flex; gap: 0.5rem; }
 
-/* ---------- Zone visuelle ---------- */
-.visual { position: relative; }
-.netBox {
+/* ---------- Zone visuelle ----------
+   Trois zones distinctes : cerveau (modèle) en haut à droite, constellation (capteurs IoT)
+   au milieu à gauche, terminal (MQTT) en bas à droite. Ils ne se superposent qu'aux angles. */
+.visual {
   position: relative;
   aspect-ratio: 1 / 1;
   width: 100%;
   max-width: 560px;
   margin-inline: auto;
+}
+.netBox {
+  position: absolute;
+  left: -6%;
+  top: 18%;
+  width: 64%;
+  aspect-ratio: 1 / 1;
 }
 .netBox::before {
   /* halo doré très doux derrière la constellation */
@@ -97,35 +105,34 @@
   height: 88%;
   transition: opacity 900ms var(--ease-out);
 }
-.termWrap {
-  position: absolute;
-  left: -12%;
-  bottom: -16%;
-  width: min(460px, 92%);
-}
-
-/* cerveau (réseau de neurones) : en grand, en fond, derrière la constellation */
 .brainWrap {
   position: absolute;
-  top: -10%;
-  right: -14%;
-  width: 112%;
+  top: -8%;
+  right: -10%;
+  width: 66%;
   aspect-ratio: 4 / 3;
   z-index: -2;
-  opacity: 0.6;
+  opacity: 0.85;
   pointer-events: none;
+}
+.termWrap {
+  position: absolute;
+  right: -6%;
+  bottom: -12%;
+  width: min(470px, 96%);
 }
 
 @media (max-width: 1100px) {
-  .termWrap { left: -4%; }
-  .brainWrap { right: -6%; }
+  .termWrap { right: 0; }
+  .brainWrap { right: -4%; }
 }
 @media (max-width: 900px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .netBox { aspect-ratio: auto; height: clamp(260px, 62vw, 420px); max-width: none; }
-  .netSvg { inset: 0; width: 100%; height: 100%; }
-  .termWrap { position: relative; left: 0; bottom: 0; width: 100%; margin-top: -2.5rem; }
-  .brainWrap { top: -4%; right: -8%; width: 116%; }
+  /* mobile : constellation à gauche, cerveau à droite, terminal en dessous */
+  .visual { aspect-ratio: auto; max-width: none; display: flex; flex-direction: column; }
+  .netBox { position: relative; left: 0; top: 0; width: 56%; aspect-ratio: 1 / 1; max-height: 340px; }
+  .brainWrap { top: 2%; right: -3%; width: 52%; max-width: 420px; }
+  .termWrap { position: relative; right: 0; bottom: 0; width: 100%; margin-top: 0.5rem; }
 }
 @media (max-width: 480px) {
   .ctas .btn { flex: 1 1 auto; }
