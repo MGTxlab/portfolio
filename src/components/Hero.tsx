@@ -123,7 +123,7 @@ export function Hero({ ready }: { ready: boolean }) {
             <NetworkStatic className={s.netSvg} hidden={webglReady} />
           </div>
           <div className={s.brainWrap}>
-            <NeuralBrain title={t.hero.brainTitle} status={t.hero.brainStatus} label={t.hero.brainLabel} />
+            <NeuralBrain />
           </div>
           <div className={s.termWrap}>
             <Terminal title={t.hero.terminalTitle} demo={t.hero.demo} />

@@ -4,7 +4,7 @@ import { READING_EVENT } from './Terminal'
 import s from './NeuralBrain.module.css'
 
 /**
- * Réseau de neurones en forme de cerveau (Canvas 2D, léger).
+ * Réseau de neurones en forme de cerveau (Canvas 2D, léger), en fond du visuel du hero.
  * Les neurones sont tirés dans une silhouette de cerveau vue de profil et rangés en couches
  * de gauche (entrées) à droite (sorties). Des influx voyagent de couche en couche ; chaque
  * mesure du terminal NeoSens déclenche une vague (le modèle « analyse » la donnée).
@@ -85,19 +85,22 @@ function buildBrain(ctx: CanvasRenderingContext2D) {
   return { shape, neurons, edges, out }
 }
 
+/** Couleurs du thème courant (variables --brain-* de tokens.css) */
 function readColors(el: Element) {
   const cs = getComputedStyle(el)
+  const v = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback
   return {
-    gold: '#e8b33d',
-    goldSoft: '#f3ce73',
-    green: '#2bc07f',
-    node: cs.getPropertyValue('--brain-node').trim() || '#6f877c',
-    line: cs.getPropertyValue('--brain-line').trim() || 'rgba(159,179,169,0.16)',
-    outline: cs.getPropertyValue('--brain-outline').trim() || 'rgba(232,179,61,0.35)',
+    gold: v('--brain-gold', '#e8b33d'),
+    goldSoft: v('--brain-gold-soft', '#f3ce73'),
+    goldRgb: v('--brain-gold-rgb', '232,179,61'),
+    green: v('--brain-green', '#2bc07f'),
+    node: v('--brain-node', '#6f877c'),
+    line: v('--brain-line', 'rgba(159,179,169,0.14)'),
+    outline: v('--brain-outline', 'rgba(232,179,61,0.3)'),
   }
 }
 
-export function NeuralBrain({ title, status, label }: { title: string; status: string; label: string }) {
+export function NeuralBrain() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
 
@@ -155,7 +158,7 @@ export function NeuralBrain({ title, status, label }: { title: string; status: s
         const A = neurons[a]
         const B = neurons[b]
         const lit = Math.max(A.act, B.act, A.hover, B.hover)
-        ctx.strokeStyle = lit > 0.05 ? `rgba(232,179,61,${0.12 + lit * 0.55})` : colors.line
+        ctx.strokeStyle = lit > 0.05 ? `rgba(${colors.goldRgb},${0.12 + lit * 0.55})` : colors.line
         ctx.beginPath()
         ctx.moveTo(A.x, A.y)
         ctx.lineTo(B.x, B.y)
@@ -228,8 +231,8 @@ export function NeuralBrain({ title, status, label }: { title: string; status: s
     const onLeave = () => {
       mouse.x = mouse.y = -999
     }
-    box.addEventListener('pointermove', onMove)
-    box.addEventListener('pointerleave', onLeave)
+    window.addEventListener('pointermove', onMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', onLeave)
 
     let raf = 0
     let last = performance.now()
@@ -276,28 +279,15 @@ export function NeuralBrain({ title, status, label }: { title: string; status: s
       io.disconnect()
       themeObs.disconnect()
       window.removeEventListener(READING_EVENT, onReading)
-      box.removeEventListener('pointermove', onMove)
-      box.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('pointermove', onMove)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
     }
   }, [])
 
+  // décor de fond : ignoré par les lecteurs d'écran
   return (
-    <div className={s.card}>
-      <div className={s.bar}>
-        <span className={s.dots} aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className={s.title}>{title}</span>
-        <span className={s.status}>
-          <span className="pulse" aria-hidden="true" />
-          {status}
-        </span>
-      </div>
-      <div className={s.box} ref={boxRef} role="img" aria-label={label}>
-        <canvas ref={canvasRef} className={s.canvas} />
-      </div>
+    <div className={s.box} ref={boxRef} aria-hidden="true">
+      <canvas ref={canvasRef} className={s.canvas} />
     </div>
   )
 }

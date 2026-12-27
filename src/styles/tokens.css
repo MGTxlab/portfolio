@@ -35,6 +35,13 @@
   --signal: var(--gold);
   --net-node: #9fb3a9;
   --net-line: #7f978c;
+  --brain-gold: #e8b33d;
+  --brain-gold-soft: #f3ce73;
+  --brain-gold-rgb: 232, 179, 61;
+  --brain-green: #2bc07f;
+  --brain-node: #6f877c;
+  --brain-line: rgba(159, 179, 169, 0.14);
+  --brain-outline: rgba(232, 179, 61, 0.28);
   --scrollbar: #2a3833;
   --pattern-filter: none;
   --pattern-opacity: 0.03;
@@ -97,6 +104,13 @@
   --signal: #c99212;
   --net-node: #5f786c;
   --net-line: #6b8579;
+  --brain-gold: #c08a12;
+  --brain-gold-soft: #b8860b;
+  --brain-gold-rgb: 192, 138, 18;
+  --brain-green: #12855a;
+  --brain-node: #8aa197;
+  --brain-line: rgba(60, 84, 72, 0.14);
+  --brain-outline: rgba(176, 125, 16, 0.32);
   --scrollbar: #c9d2cd;
   --pattern-filter: invert(1);
   --pattern-opacity: 0.04;
