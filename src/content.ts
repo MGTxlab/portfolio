@@ -57,6 +57,9 @@ export interface Content {
     terminalTitle: string
     demo: string
     visualLabel: string
+    brainTitle: string
+    brainStatus: string
+    brainLabel: string
   }
   about: {
     eyebrow: string
@@ -164,6 +167,9 @@ const fr: Content = {
     terminalTitle: 'neosens@terrain',
     demo: 'démo · données simulées',
     visualLabel: 'Réseau de capteurs IoT animé : des nœuds reliés comme une constellation, avec des impulsions de données le long des liens.',
+    brainTitle: 'réseau de neurones',
+    brainStatus: 'inférence',
+    brainLabel: 'Animation d’un réseau de neurones en forme de cerveau : des influx traversent les couches à chaque nouvelle mesure.',
   },
   about: {
     eyebrow: '// 01 · À propos',
@@ -464,6 +470,9 @@ const en: Content = {
     terminalTitle: 'neosens@field',
     demo: 'demo · simulated data',
     visualLabel: 'Animated IoT sensor network: nodes linked like a constellation, with data pulses travelling along the links.',
+    brainTitle: 'neural network',
+    brainStatus: 'inference',
+    brainLabel: 'Animation of a brain-shaped neural network: signals travel through the layers with each new reading.',
   },
   about: {
     eyebrow: '// 01 · About',

@@ -66,3 +66,6 @@
   background: #0f1714;
   box-shadow: 0 24px 50px -24px rgba(16, 28, 22, 0.45);
 }
+
+/* valeurs mesurées : en clair, pour voir qu'elles changent */
+.value { font-weight: 700; color: #f6f8f7; }

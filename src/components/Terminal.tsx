@@ -2,35 +2,73 @@ import { useEffect, useRef, useState } from 'react'
 import { reducedMotion } from '../lib/motion'
 import s from './Terminal.module.css'
 
+interface Reading {
+  hum: number
+  n: number
+  p: number
+  k: number
+}
 interface Line {
   id: number
   tag: 'NeoSens' | 'MQTT'
   text: string
+  reading?: Reading
 }
 
-const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
-const walk = (v: number, step: number, a: number, b: number) => clamp(Math.round(v + (Math.random() * 2 - 1) * step), a, b)
+/** Évènement émis à chaque mesure (le réseau de neurones du hero s'en sert pour « réfléchir »). */
+export const READING_EVENT = 'neosens:reading'
 
-/** Mesures factices, clairement marquées « démo ». */
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
+const jitter = (amp: number) => (Math.random() * 2 - 1) * amp
+
+// Profils de sol factices, un par parcelle : sec, riche, moyen, pauvre, humide, intermédiaire
+const PLOTS: Reading[] = [
+  { hum: 22, n: 31, p: 14, k: 48 },
+  { hum: 41, n: 57, p: 27, k: 66 },
+  { hum: 34, n: 48, p: 22, k: 61 },
+  { hum: 17, n: 24, p: 11, k: 39 },
+  { hum: 48, n: 64, p: 31, k: 75 },
+  { hum: 29, n: 40, p: 18, k: 54 },
+]
+
+/** Mesures factices, clairement marquées « démo » : chaque parcelle a son profil, qui dérive lentement. */
 function makeFeed() {
-  let hum = 34
-  let n = 48
-  let p = 22
-  let k = 61
-  let plot = 3
+  let plot = Math.floor(Math.random() * PLOTS.length)
   let id = 0
+  let tick = Math.random() * 100
+  const drift = PLOTS.map(() => ({ hum: 0, n: 0, p: 0, k: 0 }))
   return (): Line[] => {
-    hum = walk(hum, 2, 26, 44)
-    n = walk(n, 2, 38, 58)
-    p = walk(p, 1, 16, 30)
-    k = walk(k, 2, 52, 70)
-    plot = (plot % 6) + 1
-    const pad = (v: number) => String(v).padStart(2, ' ')
+    plot = (plot + 1) % PLOTS.length
+    tick += 1
+    const base = PLOTS[plot]
+    const d = drift[plot]
+    // dérive lente (le sol sèche, les nutriments bougent), bornée
+    d.hum = clamp(d.hum + jitter(3), -8, 8)
+    d.n = clamp(d.n + jitter(4), -10, 10)
+    d.p = clamp(d.p + jitter(2), -5, 5)
+    d.k = clamp(d.k + jitter(4), -10, 10)
+    const r: Reading = {
+      hum: Math.round(clamp(base.hum + d.hum + jitter(2) + Math.sin(tick / 5) * 3, 8, 65)),
+      n: Math.round(clamp(base.n + d.n + jitter(3), 10, 90)),
+      p: Math.round(clamp(base.p + d.p + jitter(2), 5, 45)),
+      k: Math.round(clamp(base.k + d.k + jitter(3), 20, 95)),
+    }
     return [
-      { id: id++, tag: 'NeoSens', text: `humidité sol : ${pad(hum)} %   N : ${pad(n)}   P : ${pad(p)}   K : ${pad(k)}` },
-      { id: id++, tag: 'MQTT', text: `publish → farm/plot-0${plot}/soil   ✓` },
+      { id: id++, tag: 'NeoSens', text: '', reading: r },
+      { id: id++, tag: 'MQTT', text: `publish → farm/plot-0${plot + 1}/soil   ✓` },
     ]
   }
+}
+
+const pad = (v: number) => String(v).padStart(2, ' ')
+
+function ReadingText({ r, valueClass }: { r: Reading; valueClass: string }) {
+  return (
+    <>
+      humidité sol : <b className={valueClass}>{pad(r.hum)}</b> %   N : <b className={valueClass}>{pad(r.n)}</b>   P :{' '}
+      <b className={valueClass}>{pad(r.p)}</b>   K : <b className={valueClass}>{pad(r.k)}</b>
+    </>
+  )
 }
 
 export function Terminal({ title, demo }: { title: string; demo: string }) {
@@ -51,6 +89,7 @@ export function Terminal({ title, demo }: { title: string; demo: string }) {
       const next = pending[half]
       half = (half + 1) % 2
       setLines((l) => [...l, next].slice(-7))
+      if (next.reading) window.dispatchEvent(new CustomEvent(READING_EVENT, { detail: next.reading }))
     }, 1100)
     return () => {
       clearInterval(timer)
@@ -78,7 +117,9 @@ export function Terminal({ title, demo }: { title: string; demo: string }) {
           <p key={l.id} className={s.line}>
             <span className={l.tag === 'MQTT' ? s.tagMqtt : s.tag}>[{l.tag}]</span>
             {l.tag === 'MQTT' ? '   ' : ' '}
-            {l.text.endsWith('✓') ? (
+            {l.reading ? (
+              <ReadingText r={l.reading} valueClass={s.value} />
+            ) : l.text.endsWith('✓') ? (
               <>
                 {l.text.slice(0, -1)}
                 <span className={s.ok}>✓</span>

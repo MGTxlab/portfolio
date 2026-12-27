@@ -1,0 +1,42 @@
+/* carte sombre dans les deux thèmes, comme le terminal */
+.card {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(9, 14, 12, 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+:root[data-theme='light'] .card {
+  background: #0f1714;
+  box-shadow: 0 24px 50px -24px rgba(16, 28, 22, 0.45);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: #93a39b;
+}
+.dots { display: inline-flex; gap: 5px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
+.title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #3fd393;
+  white-space: nowrap;
+}
+.status :global(.pulse) { width: 6px; height: 6px; }
+.box {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0.4rem;
+}
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

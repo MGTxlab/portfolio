@@ -104,14 +104,25 @@
   width: min(460px, 92%);
 }
 
+/* cerveau (réseau de neurones) : en haut à droite, en écho au terminal en bas à gauche */
+.brainWrap {
+  position: absolute;
+  top: -9%;
+  right: -8%;
+  width: min(300px, 54%);
+  z-index: 1;
+}
+
 @media (max-width: 1100px) {
   .termWrap { left: -4%; }
+  .brainWrap { right: -2%; }
 }
 @media (max-width: 900px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .netBox { aspect-ratio: auto; height: clamp(260px, 62vw, 420px); max-width: none; }
   .netSvg { inset: 0; width: 100%; height: 100%; }
   .termWrap { position: relative; left: 0; bottom: 0; width: 100%; margin-top: -2.5rem; }
+  .brainWrap { top: 0; right: 0; width: min(240px, 48%); }
 }
 @media (max-width: 480px) {
   .ctas .btn { flex: 1 1 auto; }

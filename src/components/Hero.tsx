@@ -6,6 +6,7 @@ import { site } from '../content'
 import { NetworkStatic } from './NetworkStatic'
 import { Sky } from './Sky'
 import { Terminal } from './Terminal'
+import { NeuralBrain } from './NeuralBrain'
 import { Typewriter } from './Typewriter'
 import { ArrowRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
 import s from './Hero.module.css'
@@ -120,6 +121,9 @@ export function Hero({ ready }: { ready: boolean }) {
         <div className={s.visual} data-hero>
           <div id="hero-visual" className={s.netBox} role="img" aria-label={t.hero.visualLabel}>
             <NetworkStatic className={s.netSvg} hidden={webglReady} />
+          </div>
+          <div className={s.brainWrap}>
+            <NeuralBrain title={t.hero.brainTitle} status={t.hero.brainStatus} label={t.hero.brainLabel} />
           </div>
           <div className={s.termWrap}>
             <Terminal title={t.hero.terminalTitle} demo={t.hero.demo} />
